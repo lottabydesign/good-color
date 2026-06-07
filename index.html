@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>good color — a library of palettes worth stealing</title>
+
+    <!-- Display font: Geist Pixel Circle is self-hosted (see @font-face in base.css) -->
+    <!-- Web fonts: Inter (kicker label) + IBM Plex Mono (body default) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <section class="hero">
+      <!-- ░░ TOP BAR ░░ -->
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="good color — home">
+          <img class="brand__logo" src="/logo.svg" alt="good color" />
+        </a>
+
+        <nav class="topbar__links" aria-label="social links">
+          <a class="icon-chip" href="#" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/>
+            </svg>
+          </a>
+          <a class="icon-chip" href="#" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817-5.967 6.817H1.677l7.73-8.835L1.25 2.25h6.83l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <!-- ░░ STAGE: the centre-mode carousel + dots + pennant ░░ -->
+      <main class="stage">
+        <div class="deck" id="deck">
+          <!-- The carousel itself. Swiper requires this .swiper > .swiper-wrapper
+               nesting; the slides are injected by deck.js. -->
+          <div class="deck__swiper swiper" id="deck-swiper">
+            <div class="swiper-wrapper" id="deck-wrapper"></div>
+          </div>
+
+          <!-- Dots + pennant live OUTSIDE the swiper (which clips its overflow)
+               and are anchored to the deck centre, where Swiper pins the
+               active card. -->
+          <div class="palette" id="palette" aria-label="palette pulled from the centre image">
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="pennant">
+            <p class="pennant__kicker">new ones added when something stops me.</p>
+            <h1 class="pennant__title">a library of palettes worth stealing</h1>
+          </div>
+        </div>
+      </main>
+
+      <!-- ░░ HUE SLIDER ░░ -->
+      <div class="hue" id="hue">
+        <div class="hue__track" id="hue-track">
+          <button class="hue__knob" id="hue-knob" aria-label="filter by hue" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

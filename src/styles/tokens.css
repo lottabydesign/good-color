@@ -1,0 +1,53 @@
+/* ============================================================
+   tokens.css — the single place to tune the look of the hero.
+   These are CSS "custom properties" (variables). Change one here
+   and everything that references it updates everywhere at once.
+   ============================================================ */
+
+:root {
+  /* ---- palette ------------------------------------------------ */
+  --bg: #3023e0;          /* electric blue background (refine to taste) */
+  --bg-deep: #1f16b0;     /* slightly darker blue for the vignette edges */
+  --navy: #14143a;        /* the dark ribbon + top-bar block + icon chips */
+  --white: #ffffff;
+  --paper: #f5f3ec;       /* warm off-white for headline text */
+  --muted: rgba(245, 243, 236, 0.62); /* faint label text */
+
+  /* ---- type --------------------------------------------------- */
+  --font-display: 'Geist Pixel Circle', 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* ---- card size --------------------------------------------- *
+   * Swiper reads --card-w off each slide (slidesPerView: 'auto') and
+   * builds the centre-mode spread itself. The overlap / shrink dials
+   * now live in deck.js (coverflowEffect), not here. */
+  --card-w: 232px;        /* width of the centre card (others scale down) */
+  --card-h: 322px;        /* height of the centre card */
+
+  /* ---- misc --------------------------------------------------- */
+  --page-pad: 40px;
+}
+
+/* Slightly smaller deck on laptops narrower than the 16" reference */
+@media (max-width: 1280px) {
+  :root {
+    --card-w: 208px;
+    --card-h: 290px;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --card-w: 168px;
+    --card-h: 234px;
+    --page-pad: 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --card-w: 136px;
+    --card-h: 190px;
+  }
+}
